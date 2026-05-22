@@ -154,33 +154,36 @@ nav.scrolled {
 
 /* ── NUMBERS ── */
 #numbers {
-  padding: 0 64px 120px;
+  padding: 0 0 120px;
   display: grid; grid-template-columns: repeat(3, 1fr);
   gap: 1px; background: var(--line);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 .nb {
-  background: var(--bg); padding: 64px 48px;
+  background: var(--bg); padding: 52px 56px 52px;
   position: relative; overflow: hidden;
   transition: background .3s;
 }
 .nb:hover { background: var(--white); }
+.nb-co {
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--warm); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.nb-co::before {
+  content: ''; display: inline-block;
+  width: 20px; height: 1px; background: var(--warm);
+}
 .nb-num {
-  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-size: clamp(3rem, 5.5vw, 5rem);
   font-weight: 900; color: var(--ink);
   letter-spacing: -.04em; line-height: 1;
   display: block; margin-bottom: 16px;
 }
 .nb-num .hi { color: var(--rust); }
 .nb-num .sage { color: var(--sage); }
-.nb-context { font-size: .8rem; color: var(--warm); line-height: 1.6; }
-.nb-source {
-  display: block; font-size: .68rem; color: var(--line);
-  margin-top: 12px; letter-spacing: .1em; text-transform: uppercase;
-  transition: color .3s;
-}
-.nb:hover .nb-source { color: var(--warm); }
+.nb-context { font-size: .82rem; color: var(--warm); line-height: 1.65; }
 
 /* ── JOURNEY ── */
 #journey { padding: 120px 64px; }
@@ -482,19 +485,19 @@ footer {
 <!-- NUMBERS -->
 <div id="numbers">
   <div class="nb reveal">
+    <div class="nb-co">京东全球售 · 跨境电商 · 2026</div>
     <span class="nb-num" id="n1">0<span class="hi">万</span></span>
     <div class="nb-context">2026 Q1 跨境 GMV<br>月均约 263.8 万元</div>
-    <span class="nb-source">京东全球售 · 2026</span>
   </div>
   <div class="nb reveal" style="transition-delay:.1s">
+    <div class="nb-co">Keeta · 沙特吉达市场 · 2025</div>
     <span class="nb-num"><span class="hi">50</span><span class="sage">%</span></span>
     <div class="nb-context">次 7 日复购率<br>新城冷启动首月达成</div>
-    <span class="nb-source">Keeta 沙特 · 2025</span>
   </div>
   <div class="nb reveal" style="transition-delay:.2s">
+    <div class="nb-co">美团 · 商家工具 · 2023</div>
     <span class="nb-num" id="n3"><span class="sage">+</span>0<span class="hi">pp</span></span>
     <div class="nb-context">新房东动销率周日均提升<br>最终达到 69.13%</div>
-    <span class="nb-source">美团 · 2023</span>
   </div>
 </div>
 
@@ -596,28 +599,28 @@ footer {
 <!-- WORLD -->
 <div id="world">
   <div class="w-left reveal">
-    <div class="w-title">三座城市，<br>一个方向</div>
-    <div class="w-sub">国际化不是简单的本地化，<br>而是找到不同文化中用户的共通语言。</div>
+    <div class="w-title">三段经历，<br>覆盖三类市场</div>
+    <div class="w-sub">从国内商家工具到海外城市冷启动，<br>再到跨境电商链路——每段都是新的语境，新的增长题。</div>
     <div class="w-cities">
       <div class="city">
         <div class="city-dot"></div>
         <div class="city-info">
-          <div class="city-name">中国上海</div>
-          <div class="city-co">美团 · 商家工具 PM</div>
+          <div class="city-name">中国国内市场</div>
+          <div class="city-co">美团 · 北京 · 商家工具 PM</div>
         </div>
       </div>
       <div class="city">
         <div class="city-dot sage"></div>
         <div class="city-info">
-          <div class="city-name">沙特 Jeddah</div>
-          <div class="city-co">Keeta · 海外用户增长</div>
+          <div class="city-name">沙特阿拉伯 · 中东市场</div>
+          <div class="city-co">Keeta · base 利雅得，负责吉达城市增长</div>
         </div>
       </div>
       <div class="city">
         <div class="city-dot"></div>
         <div class="city-info">
-          <div class="city-name">香港 & 海外市场</div>
-          <div class="city-co">京东 · 跨境电商 PM</div>
+          <div class="city-name">港澳 & 跨境市场</div>
+          <div class="city-co">京东 · 北京 · 跨境电商 PM</div>
         </div>
       </div>
     </div>
