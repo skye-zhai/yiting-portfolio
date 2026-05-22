@@ -322,6 +322,67 @@ nav.scrolled {
 .ec-yr { font-size: .76rem; color: var(--warm); margin-bottom: 16px; }
 .ec-awards { font-size: .82rem; color: var(--warm); line-height: 1.8; }
 
+/* ── SIDE PROJECT ── */
+#side-project {
+  padding: 120px 64px;
+  border-top: 1px solid var(--line);
+}
+.sp-inner {
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start;
+}
+.sp-left { }
+.sp-eyebrow { font-size: .68rem; letter-spacing: .2em; color: var(--rust); text-transform: uppercase; margin-bottom: 14px; }
+.sp-title { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 16px; }
+.sp-sub { font-size: .9rem; color: var(--warm); line-height: 1.7; }
+.sp-card {
+  border: 1px solid var(--line); border-radius: 20px;
+  background: var(--white); overflow: hidden;
+  transition: box-shadow .3s, border-color .3s;
+}
+.sp-card:hover { border-color: var(--rust); box-shadow: 0 16px 48px rgba(192,78,40,.08); }
+.sp-card-preview {
+  height: 200px; position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #4A8FC0 0%, #6BAED6 35%, #87CEEB 58%, #C4956A 78%, #B07040 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.sp-sun {
+  position: absolute; top: -20px; right: 40px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,220,140,.5) 0%, transparent 65%);
+  animation: sun-pulse 4s ease-in-out infinite;
+}
+@keyframes sun-pulse { 0%,100%{transform:scale(1);opacity:.7} 50%{transform:scale(1.1);opacity:1} }
+.sp-eye-icon {
+  font-size: 3.5rem; position: relative; z-index: 1;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,.25));
+  animation: eye-blink 4s ease-in-out infinite;
+}
+@keyframes eye-blink {
+  0%,45%,55%,100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.08); }
+}
+.sp-card-body { padding: 32px 36px; }
+.sp-card-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+.sp-card-tag {
+  display: inline-block; padding: 3px 12px;
+  background: rgba(192,78,40,.08); border: 1px solid rgba(192,78,40,.2);
+  border-radius: 100px; font-size: .7rem; color: var(--rust);
+  margin-bottom: 16px; letter-spacing: .06em;
+}
+.sp-card-desc { font-size: .85rem; color: var(--warm); line-height: 1.75; margin-bottom: 24px; }
+.sp-insight {
+  padding: 16px 20px;
+  background: var(--bg2); border-radius: 10px;
+  font-size: .82rem; color: var(--ink); line-height: 1.65;
+  border-left: 3px solid var(--rust);
+  margin-bottom: 24px;
+}
+.sp-stack { display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-tag {
+  padding: 5px 14px; border: 1px solid var(--line); border-radius: 4px;
+  font-size: .76rem; color: var(--warm); background: var(--bg);
+}
+
 /* ── CONTACT ── */
 #contact {
   padding: 120px 64px;
@@ -439,6 +500,7 @@ footer {
   <ul class="n-links">
     <li><a href="#journey">经历</a></li>
     <li><a href="#skills">能力</a></li>
+    <li><a href="#side-project">项目</a></li>
     <li><a href="#education">教育</a></li>
     <li><a href="#contact">联系</a></li>
   </ul>
@@ -485,19 +547,19 @@ footer {
 <!-- NUMBERS -->
 <div id="numbers">
   <div class="nb reveal">
-    <div class="nb-co">京东全球售 · 跨境电商 · 2026</div>
+    <div class="nb-co">京东全球售 · 野集运识别与官方直邮转化功能</div>
     <span class="nb-num" id="n1">0<span class="hi">万</span></span>
-    <div class="nb-context">2026 Q1 跨境 GMV<br>月均约 263.8 万元</div>
+    <div class="nb-context">该功能 2026 Q1 带动 GMV<br>月均约 263.8 万元</div>
   </div>
   <div class="nb reveal" style="transition-delay:.1s">
-    <div class="nb-co">Keeta · 沙特吉达市场 · 2025</div>
+    <div class="nb-co">Keeta · 主导吉达城市用户侧冷启动策略</div>
     <span class="nb-num"><span class="hi">50</span><span class="sage">%</span></span>
-    <div class="nb-context">次 7 日复购率<br>新城冷启动首月达成</div>
+    <div class="nb-context">策略上线首月次 7 日复购率<br>同期交易 UV / 访问 UV 30.2%</div>
   </div>
   <div class="nb reveal" style="transition-delay:.2s">
-    <div class="nb-co">美团 · 商家工具 · 2023</div>
+    <div class="nb-co">美团 · 新房东任务体系功能上线后</div>
     <span class="nb-num" id="n3"><span class="sage">+</span>0<span class="hi">pp</span></span>
-    <div class="nb-context">新房东动销率周日均提升<br>最终达到 69.13%</div>
+    <div class="nb-context">新房东动销率周日均提升幅度<br>最终达到 69.13%</div>
   </div>
 </div>
 
@@ -523,15 +585,15 @@ footer {
         帮香港用户找到<span class="accent">回家的路</span>
       </div>
       <div class="ch-desc">
-        香港和海外用户有真实的购物需求，却因为流程复杂、集运混乱，把钱留给了第三方。
-        我的工作，是在对的时机、对的场景，让用户看见更好的选择——并设计完整的售后体验，
-        让这份信任得以延续。
+        港澳及海外用户有真实的购物需求，却因集运流程复杂，大量需求被第三方承接。
+        我识别出疑似野集运订单，在结算页设计引导转化路径，让用户在关键决策节点看见官方直邮的选项；
+        同时设计线下裂变工具和跨境售后链路，让每个触点都能留住用户。
       </div>
       <div class="ch-stats">
-        <div class="stat">Q1 GMV <b>791.4 万元</b></div>
-        <div class="stat">带动订单 <b>5,991 单</b></div>
-        <div class="stat">月均新增 <b>3,900 用户</b></div>
-        <div class="stat">自助售后率预期 <b>40%</b></div>
+        <div class="stat">野集运转化 Q1 GMV <b>791.4 万元</b></div>
+        <div class="stat">累计带动订单 <b>5,991 单</b></div>
+        <div class="stat">裂变工具月均新增 <b>3,900 用户</b></div>
+        <div class="stat">售后自助化率预期 <b>40%</b></div>
       </div>
     </div>
   </div>
@@ -551,17 +613,17 @@ footer {
         在吉达，<span class="accent">点亮冷启动的第一个月</span>
       </div>
       <div class="ch-desc">
-        一座没人知道 Keeta 是谁的城市，一支刚组建的团队，
-        还有零复购的新用户。我主导了从下载到复购的全链路策略，
-        用分层激励和精准召回，让第一个月的数字超出所有预期。
-        同时管理中台召回运营，每周唤醒十万到三十万曾经沉默的用户。
+        吉达是 Keeta 的新城，没有知名度、没有复购基础。我主导用户侧冷启动策略，
+        围绕下载→首单→复购全生命周期设计首单激励、用户分层激活和重点人群召回；
+        同时负责中台老客召回运营，基于生命周期与价格敏感度构建分层策略，
+        通过 push、站内资源和差异化优惠券组合提升回访转化。
       </div>
       <div class="ch-stats">
-        <div class="stat">首月市场份额 <b>18.4%</b></div>
-        <div class="stat">DAU <b>10 万+</b></div>
-        <div class="stat">次 7 日复购 <b>50%</b></div>
-        <div class="stat">周召回 <b>10–30 万</b>用户</div>
-        <div class="stat">次周留存 <b>42.6%</b></div>
+        <div class="stat">冷启动首月市场份额 <b>18.4%</b></div>
+        <div class="stat">首月 DAU <b>10 万+</b></div>
+        <div class="stat">首月次 7 日复购 <b>50%</b></div>
+        <div class="stat">中台召回周带动下单 <b>10–30 万</b></div>
+        <div class="stat">召回用户次周留存 <b>42.6%</b></div>
       </div>
     </div>
   </div>
@@ -581,16 +643,17 @@ footer {
         让数据<span class="accent">替 BD 说那句该说的话</span>
       </div>
       <div class="ch-desc">
-        新房东入驻后，常常不知道下一步做什么。BD 无法一对一辅导每个人，
-        但产品可以。我分析了动销关键行为，设计了一套任务激励体系，
-        让系统在对的时机给出对的引导——让数据成为每个新房东的私人顾问。
-        同时负责 13 条业务线的供给系统，期间从 L5 晋升至 L7。
+        新房东入驻后动销率低，BD 人工指导难规模化。我分析了房源质量、服务动作与
+        动销转化的相关性，筛选出破首单关键行为，设计任务激励体系，
+        搭建奖励配置、达标要求和人群圈选等后台能力——
+        让系统替代 BD，在对的时机给每个新房东个性化引导。
+        同时负责 13 条业务线供给系统的数据治理与选品模块建设。
       </div>
       <div class="ch-stats">
-        <div class="stat">晋升 <b>L5 → L7</b></div>
-        <div class="stat">动销率周日均 <b>+5.93pp</b></div>
-        <div class="stat">系统日活 <b>200+</b></div>
-        <div class="stat">覆盖业务线 <b>13 条</b></div>
+        <div class="stat">任务体系上线后动销率 <b>+5.93pp</b></div>
+        <div class="stat">新房东动销率达 <b>69.13%</b></div>
+        <div class="stat">供给系统日活 <b>200+</b></div>
+        <div class="stat">期间晋升 <b>L5 → L7</b></div>
       </div>
     </div>
   </div>
@@ -709,6 +772,50 @@ footer {
         🎓 2019 年度上海市优秀毕业生（Top 5%）<br>
         🏅 上海交通大学 C 类奖学金（TOP 30%）<br>
         🌍 2018 北京大学-香港大学暑校
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIDE PROJECT -->
+<section id="side-project">
+  <div class="sp-inner">
+    <div class="sp-left">
+      <div class="sp-eyebrow reveal">Side Project</div>
+      <div class="sp-title reveal">产品之外，<br>我也在<br>做东西</div>
+      <p class="sp-sub reveal" style="transition-delay:.1s">
+        我相信一个好的 PM<br>
+        应该真正理解<strong style="color:var(--ink)">从想法到产品</strong>的全过程。<br>
+        所以我也自己写代码。
+      </p>
+    </div>
+    <div class="sp-card reveal" style="transition-delay:.15s">
+      <div class="sp-card-preview">
+        <div class="sp-sun"></div>
+        <div class="sp-eye-icon">👁️</div>
+      </div>
+      <div class="sp-card-body">
+        <div class="sp-card-name">Eye Break</div>
+        <div class="sp-card-tag">macOS 护眼工具 · Python · 个人项目</div>
+        <div class="sp-card-desc">
+          长时间写代码，现有的护眼提醒 App 要么太打扰，要么计时不准——
+          它们用"挂机时间"计算，泡咖啡、开会回来都算进去了。<br><br>
+          我写了一个脚本：通过 macOS IOKit 的 <code style="background:var(--bg2);padding:1px 6px;border-radius:3px;font-size:.8em">HIDIdleTime</code> 追踪
+          <strong style="color:var(--ink)">真实键鼠活跃时间</strong>，每 45 分钟强制休息 5 分钟，
+          离开超过 5 分钟自动重置计时器。休息时弹出全屏的日落天空动画，
+          让眼睛真正放松。
+        </div>
+        <div class="sp-insight">
+          💡 这是个典型的 PM 本能——发现一个被错误定义的问题（"挂机时间 ≠ 用眼时间"），
+          然后用最小成本做一个精准解决它的东西。
+        </div>
+        <div class="sp-stack">
+          <span class="sp-tag">Python</span>
+          <span class="sp-tag">macOS IOKit</span>
+          <span class="sp-tag">pywebview</span>
+          <span class="sp-tag">HTML / CSS 动画</span>
+          <span class="sp-tag">Claude Code 辅助开发</span>
+        </div>
       </div>
     </div>
   </div>
