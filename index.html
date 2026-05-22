@@ -3,444 +3,438 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>翟浥婷 · Growth PM</title>
+<title>翟浥婷 · Yiting Zhai</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#07070f;
-  --bg2:#0d0d1a;
-  --bd:rgba(129,140,248,0.12);
-  --in:#818cf8;
-  --cy:#22d3ee;
-  --tx:#cbd5e1;
-  --mu:#64748b;
-  --wh:#f1f5f9;
+  --bg:    #F6F1E9;
+  --bg2:   #EDE7DA;
+  --ink:   #1C1714;
+  --rust:  #C04E28;
+  --sage:  #5C7A60;
+  --gold:  #B8861E;
+  --warm:  #8A7F74;
+  --line:  #DDD5C4;
+  --white: #FDFAF5;
 }
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--tx);
-  font-family:'Inter',-apple-system,sans-serif;
-  overflow-x:hidden;
-  cursor:none;
-  -webkit-font-smoothing:antialiased;
+html { scroll-behavior: smooth }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  cursor: none;
 }
 
-/* ── CURSOR ── */
-#cur{
-  position:fixed;width:9px;height:9px;
-  background:var(--in);border-radius:50%;
-  pointer-events:none;z-index:9999;
-  transform:translate(-50%,-50%);
-  transition:width .18s,height .18s,background .25s;
-  mix-blend-mode:screen;
+/* ── Grain overlay ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9000;
+  pointer-events: none;
+  opacity: .028;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+  background-size: 180px;
 }
-#cur-r{
-  position:fixed;width:34px;height:34px;
-  border:1.5px solid var(--in);border-radius:50%;
-  pointer-events:none;z-index:9998;
-  transform:translate(-50%,-50%);
-  opacity:.5;
-  transition:width .22s,height .22s,opacity .22s,border-color .25s;
-}
-.cursor-big #cur{width:14px;height:14px;background:var(--cy)}
-.cursor-big #cur-r{width:50px;height:50px;border-color:var(--cy);opacity:.8}
+
+/* ── Cursor ── */
+#cur { position:fixed; width:8px; height:8px; border-radius:50%; background:var(--rust); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .2s,height .2s; mix-blend-mode:multiply; }
+.cursor-hover #cur { width:16px; height:16px; opacity:.6; }
 
 /* ── NAV ── */
-nav{
-  position:fixed;top:0;width:100%;z-index:100;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:20px 60px;
-  backdrop-filter:blur(24px) saturate(1.3);
-  background:rgba(7,7,15,.8);
-  border-bottom:1px solid var(--bd);
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 500;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 64px;
+  transition: background .4s, border-color .4s;
 }
-.n-logo{font-size:.95rem;font-weight:800;color:var(--wh);letter-spacing:.1em}
-.n-links{display:flex;gap:36px;list-style:none}
-.n-links a{color:var(--mu);text-decoration:none;font-size:.85rem;transition:color .2s}
-.n-links a:hover{color:var(--in)}
+nav.scrolled {
+  background: rgba(246,241,233,.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.n-logo { font-size: .82rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.n-links { display: flex; gap: 40px; list-style: none; }
+.n-links a { font-size: .78rem; color: var(--warm); text-decoration: none; letter-spacing: .06em; transition: color .2s; }
+.n-links a:hover { color: var(--rust); }
 
 /* ── HERO ── */
-#hero{
-  min-height:100vh;display:flex;align-items:center;
-  position:relative;overflow:hidden;padding-top:80px;
+#hero {
+  min-height: 100vh; display: flex; align-items: flex-end;
+  padding: 0 64px 80px;
+  position: relative; overflow: hidden;
 }
-#hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(129,140,248,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(129,140,248,.05) 1px,transparent 1px);
-  background-size:64px 64px;
-  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
-  pointer-events:none;
+.hero-quote-mark {
+  position: absolute; top: 80px; left: 52px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(18rem, 32vw, 28rem);
+  color: var(--line); line-height: 1;
+  pointer-events: none; user-select: none;
+  font-weight: 900; opacity: .5;
 }
-#hglow{
-  position:absolute;border-radius:50%;pointer-events:none;
-  width:800px;height:800px;
-  background:radial-gradient(circle,rgba(129,140,248,.07) 0%,transparent 65%);
-  transform:translate(-50%,-50%);
-  transition:left .7s ease,top .7s ease;
+.hero-inner { position: relative; z-index: 1; max-width: 900px; }
+
+.hero-quote {
+  font-size: clamp(2.6rem, 6.5vw, 6rem);
+  font-weight: 900; line-height: 1.12;
+  letter-spacing: -.03em; margin-bottom: 48px;
+  font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
 }
-.h-inner{
-  position:relative;z-index:1;
-  max-width:1140px;margin:0 auto;padding:0 60px;
+.hero-quote em {
+  font-style: normal;
+  color: var(--rust);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
 }
 
-/* badge */
-.badge{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:7px 20px;
-  background:rgba(129,140,248,.08);
-  border:1px solid rgba(129,140,248,.28);
-  border-radius:100px;
-  font-size:.72rem;color:var(--in);
-  letter-spacing:.14em;text-transform:uppercase;
-  margin-bottom:36px;
+.hero-foot {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; flex-wrap: wrap; gap: 32px;
 }
-.bdot{
-  width:6px;height:6px;background:var(--in);border-radius:50%;
-  animation:blink 2s ease-in-out infinite;
+.hero-id { }
+.hero-name {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 900; letter-spacing: -.02em; color: var(--ink);
+  margin-bottom: 6px;
 }
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-
-/* hero name */
-.h-name{
-  font-size:clamp(4.5rem,11vw,10rem);
-  font-weight:900;color:var(--wh);
-  line-height:.92;letter-spacing:-.04em;
-  margin-bottom:8px;
+.hero-en {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: clamp(.9rem, 1.4vw, 1.1rem);
+  color: var(--warm); letter-spacing: .04em;
 }
-.h-name-en{
-  font-size:clamp(.9rem,1.8vw,1.3rem);
-  font-weight:300;color:var(--mu);
-  letter-spacing:.28em;margin-bottom:36px;
+.hero-tags { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.h-tag {
+  padding: 8px 20px; border: 1px solid var(--line);
+  border-radius: 100px; font-size: .76rem;
+  color: var(--warm); background: transparent;
+  opacity: 0; transform: translateY(10px);
+  animation: tag-in .5s ease forwards;
 }
-
-/* typewriter */
-.h-sub{
-  font-size:clamp(1.1rem,2.2vw,1.65rem);
-  color:var(--mu);font-weight:300;line-height:1.7;
-  max-width:560px;margin-bottom:10px;
-}
-.h-sub2{
-  font-size:clamp(.85rem,1.4vw,1.1rem);
-  color:var(--mu);margin-bottom:40px;opacity:.7;
-}
-#tw{
-  color:var(--cy);font-weight:600;
-  border-right:2px solid var(--cy);padding-right:3px;
-  animation:cur-blink .75s step-end infinite;
-}
-@keyframes cur-blink{0%,100%{border-color:var(--cy)}50%{border-color:transparent}}
-
-/* chips */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:52px}
-.chip{
-  padding:7px 18px;
-  border:1px solid var(--bd);border-radius:100px;
-  font-size:.78rem;color:var(--mu);
-  opacity:0;transform:translateY(14px);
-  animation:chip-in .55s cubic-bezier(.16,1,.3,1) forwards;
-}
-@keyframes chip-in{to{opacity:1;transform:none}}
-
-/* ctas */
-.ctas{display:flex;gap:14px;flex-wrap:wrap}
-.btn-p{
-  padding:14px 38px;background:var(--in);color:#fff;
-  font-weight:700;border-radius:10px;border:none;
-  font-size:.88rem;text-decoration:none;display:inline-block;
-  transition:background .2s,transform .2s;
-}
-.btn-p:hover{background:#6366f1;transform:translateY(-2px)}
-.btn-s{
-  padding:14px 38px;background:transparent;
-  color:var(--tx);border:1px solid var(--bd);
-  border-radius:10px;font-size:.88rem;
-  text-decoration:none;display:inline-block;
-  transition:border-color .2s,color .2s;
-}
-.btn-s:hover{border-color:var(--in);color:var(--in)}
+@keyframes tag-in { to { opacity: 1; transform: none; } }
 
 /* scroll hint */
-.sc-hint{
-  position:absolute;bottom:44px;left:60px;
-  display:flex;align-items:center;gap:10px;
-  color:var(--mu);font-size:.7rem;letter-spacing:.12em;
+.sc-hint {
+  position: absolute; right: 64px; bottom: 80px;
+  writing-mode: vertical-rl; letter-spacing: .18em;
+  font-size: .65rem; color: var(--warm); text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px;
 }
-.sc-line{
-  width:40px;height:1px;background:var(--bd);
-  position:relative;overflow:hidden;
+.sc-hint::before {
+  content: ''; width: 1px; height: 60px; background: var(--line);
+  display: block; position: relative;
 }
-.sc-line::after{
-  content:'';position:absolute;top:0;left:-100%;
-  width:100%;height:100%;background:var(--in);
-  animation:scan 2s linear infinite;
+.sc-hint::after {
+  content: ''; position: absolute; top: 0; left: 50%;
+  width: 1px; height: 0; background: var(--rust);
+  animation: grow 2s ease infinite;
+  transform: translateX(-50%);
 }
-@keyframes scan{to{left:100%}}
+@keyframes grow { 0%{height:0;top:0} 50%{height:60px;top:0} 100%{height:0;top:60px} }
 
-/* ── METRICS ── */
-#metrics{border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
-.m-row{
-  max-width:1140px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(4,1fr);
+/* ── MANIFESTO ── */
+#manifesto {
+  padding: 120px 64px;
+  display: grid; grid-template-columns: 1fr 2fr; gap: 80px;
+  border-top: 1px solid var(--line);
+  align-items: start;
 }
-.m-item{
-  padding:60px 40px;text-align:center;
-  border-right:1px solid var(--bd);
-  transition:background .3s;cursor:default;
+.mf-label {
+  font-size: .68rem; letter-spacing: .2em; color: var(--rust);
+  text-transform: uppercase; padding-top: 6px;
 }
-.m-item:last-child{border-right:none}
-.m-item:hover{background:rgba(129,140,248,.03)}
-.m-num{
-  font-size:clamp(2rem,4vw,3.6rem);font-weight:900;
-  color:var(--wh);display:block;
-  letter-spacing:-.04em;line-height:1;
+.mf-body {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 300; line-height: 1.8; color: var(--ink);
+  max-width: 680px;
 }
-.m-num .ac{color:var(--in)}
-.m-num .cy{color:var(--cy)}
-.m-label{font-size:.8rem;color:var(--mu);margin-top:12px;line-height:1.6}
+.mf-body strong { font-weight: 600; }
 
-/* ── SECTIONS ── */
-section{padding:128px 0}
-.con{max-width:1140px;margin:0 auto;padding:0 60px}
-.s-tag{font-size:.68rem;letter-spacing:.22em;color:var(--in);text-transform:uppercase;margin-bottom:14px}
-.s-h{
-  font-size:clamp(2rem,3.5vw,3rem);font-weight:900;
-  color:var(--wh);margin-bottom:64px;letter-spacing:-.035em;
+/* ── NUMBERS ── */
+#numbers {
+  padding: 0 64px 120px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--line);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.nb {
+  background: var(--bg); padding: 64px 48px;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.nb:hover { background: var(--white); }
+.nb-num {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900; color: var(--ink);
+  letter-spacing: -.04em; line-height: 1;
+  display: block; margin-bottom: 16px;
+}
+.nb-num .hi { color: var(--rust); }
+.nb-num .sage { color: var(--sage); }
+.nb-context { font-size: .8rem; color: var(--warm); line-height: 1.6; }
+.nb-source {
+  display: block; font-size: .68rem; color: var(--line);
+  margin-top: 12px; letter-spacing: .1em; text-transform: uppercase;
+  transition: color .3s;
+}
+.nb:hover .nb-source { color: var(--warm); }
+
+/* ── JOURNEY ── */
+#journey { padding: 120px 64px; }
+.jn-head { margin-bottom: 88px; }
+.ch-label { font-size: .68rem; letter-spacing: .2em; color: var(--rust); text-transform: uppercase; margin-bottom: 12px; }
+.jn-title { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; letter-spacing: -.03em; }
+
+.chapter {
+  display: grid; grid-template-columns: 120px 1fr;
+  gap: 0 56px;
+  padding: 64px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.chapter:last-child { border-bottom: 1px solid var(--line); }
+
+.ch-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem; font-weight: 700;
+  color: var(--line); line-height: 1;
+  padding-top: 4px; transition: color .4s;
+  letter-spacing: -.03em;
+}
+.chapter:hover .ch-num { color: var(--rust); }
+
+.ch-body { }
+.ch-meta {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+}
+.ch-company { font-size: 1.6rem; font-weight: 900; letter-spacing: -.02em; }
+.ch-role { font-size: .8rem; color: var(--warm); margin-top: 2px; }
+.ch-period {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: .9rem; color: var(--warm);
 }
 
-/* ── EXP CARDS ── */
-.exp{
-  background:var(--bg2);border:1px solid var(--bd);
-  border-radius:22px;padding:48px;margin-bottom:20px;
-  position:relative;overflow:hidden;
-  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s,border-color .4s;
+.ch-headline {
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  font-weight: 700; line-height: 1.35;
+  margin-bottom: 24px; color: var(--ink);
+  letter-spacing: -.01em;
 }
-.exp::after{
-  content:'';position:absolute;inset:0;border-radius:22px;
-  background:linear-gradient(135deg,rgba(129,140,248,.06) 0%,transparent 55%);
-  opacity:0;transition:opacity .4s;
-}
-.exp:hover{
-  transform:translateY(-7px);
-  box-shadow:0 28px 70px rgba(0,0,0,.45),0 0 0 1px rgba(129,140,248,.22);
-  border-color:rgba(129,140,248,.3);
-}
-.exp:hover::after{opacity:1}
+.ch-headline .accent { color: var(--rust); }
 
-.c-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;gap:20px}
-.co{font-size:1.5rem;font-weight:900;color:var(--wh)}
-.role{font-size:.88rem;color:var(--in);margin-top:5px;font-weight:600}
-.period{
-  padding:7px 18px;border:1px solid var(--bd);
-  border-radius:100px;font-size:.76rem;color:var(--mu);white-space:nowrap;flex-shrink:0;
-}
-.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.kpi{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 16px;
-  background:rgba(129,140,248,.07);
-  border:1px solid rgba(129,140,248,.16);
-  border-radius:100px;font-size:.76rem;color:var(--mu);
-}
-.kpi b{color:var(--wh);font-weight:700}
-.bul{list-style:none;display:flex;flex-direction:column;gap:14px}
-.bul li{
-  padding-left:22px;position:relative;
-  font-size:.86rem;color:var(--mu);line-height:1.75;
-}
-.bul li::before{content:'↗';position:absolute;left:0;color:var(--in);font-size:.78rem}
+.ch-desc { font-size: .88rem; color: var(--warm); line-height: 1.85; margin-bottom: 36px; max-width: 620px; }
 
-/* ── WORLD PANEL ── */
-.wp{
-  margin-top:40px;border:1px solid var(--bd);
-  border-radius:22px;padding:48px;background:var(--bg2);
-  display:grid;grid-template-columns:1fr 1px 1fr;gap:56px;align-items:center;
+.ch-stats {
+  display: flex; flex-wrap: wrap; gap: 12px;
 }
-.wp-h{font-size:.68rem;letter-spacing:.22em;color:var(--in);text-transform:uppercase;margin-bottom:20px}
-.locs{display:flex;flex-direction:column;gap:14px}
-.loc{
-  display:flex;align-items:center;gap:14px;
-  padding:14px 18px;border:1px solid var(--bd);
-  border-radius:12px;transition:all .25s;
+.stat {
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: .78rem; color: var(--warm);
+  background: var(--white);
+  transition: all .25s;
 }
-.loc:hover{border-color:rgba(129,140,248,.3);background:rgba(129,140,248,.04)}
-.ldot{
-  width:9px;height:9px;border-radius:50%;flex-shrink:0;
-  background:var(--in);box-shadow:0 0 10px var(--in);
-  position:relative;
-}
-.ldot::before{
-  content:'';position:absolute;inset:-5px;border-radius:50%;
-  border:1px solid var(--in);opacity:.4;
-  animation:ping 2.2s ease-out infinite;
-}
-@keyframes ping{0%{transform:scale(1);opacity:.4}100%{transform:scale(2.2);opacity:0}}
-.ldot.c{background:var(--cy);box-shadow:0 0 10px var(--cy)}
-.ldot.c::before{border-color:var(--cy)}
-.l-city{font-size:.88rem;font-weight:700;color:var(--wh)}
-.l-co{font-size:.76rem;color:var(--mu);margin-top:2px}
-.wp-div{background:var(--bd);align-self:stretch}
+.stat b { color: var(--ink); font-weight: 700; }
+.chapter:hover .stat { border-color: var(--rust); }
+.chapter:hover .stat b { color: var(--rust); }
 
-/* lang bars */
-.lbars{display:flex;flex-direction:column;gap:24px}
-.lb-top{display:flex;justify-content:space-between;font-size:.83rem;color:var(--tx);margin-bottom:8px}
-.lb-top span:last-child{font-size:.76rem;color:var(--mu)}
-.lb-track{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
-.lb-fill{height:100%;border-radius:2px;width:0;transition:width 1.6s cubic-bezier(.16,1,.3,1)}
-.lbi{background:var(--in)}
-.lbc{background:var(--cy)}
+/* ── WORLD ── */
+#world {
+  padding: 0 64px 120px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center;
+}
+.w-left { }
+.w-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; letter-spacing: -.03em; margin-bottom: 8px; }
+.w-sub { font-size: .9rem; color: var(--warm); margin-bottom: 48px; line-height: 1.6; }
+.w-cities { display: flex; flex-direction: column; gap: 0; }
+.city {
+  display: flex; align-items: center; gap: 20px;
+  padding: 22px 0; border-bottom: 1px solid var(--line);
+  transition: padding-left .3s;
+}
+.city:hover { padding-left: 8px; }
+.city-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  background: var(--rust); position: relative;
+}
+.city-dot::after {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  border: 1px solid var(--rust); opacity: .3;
+  animation: ripple 2.5s ease-out infinite;
+}
+@keyframes ripple { 0%{transform:scale(1);opacity:.3} 100%{transform:scale(2.4);opacity:0} }
+.city-dot.sage { background: var(--sage); }
+.city-dot.sage::after { border-color: var(--sage); }
+.city-info { }
+.city-name { font-weight: 600; font-size: .95rem; }
+.city-co { font-size: .76rem; color: var(--warm); margin-top: 2px; }
+
+.w-right { }
+.w-langs { }
+.lang-item { margin-bottom: 32px; }
+.lang-label { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.lang-label span:first-child { font-size: .9rem; font-weight: 600; }
+.lang-label span:last-child { font-size: .76rem; color: var(--warm); }
+.lang-bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.lang-fill { height: 100%; border-radius: 2px; width: 0; transition: width 1.8s cubic-bezier(.16,1,.3,1); }
+.lang-fill.r { background: var(--rust); }
+.lang-fill.s { background: var(--sage); }
 
 /* ── SKILLS ── */
-.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.sk-cat{
-  border:1px solid var(--bd);border-radius:18px;padding:32px;
-  background:var(--bg2);transition:border-color .3s;
+#skills { padding: 120px 64px; border-top: 1px solid var(--line); }
+.sk-intro { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; margin-bottom: 72px; align-items: end; }
+.sk-title { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; letter-spacing: -.03em; }
+.sk-note { font-size: .9rem; color: var(--warm); line-height: 1.7; }
+.sk-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.sg { }
+.sg-name { font-size: .68rem; letter-spacing: .2em; color: var(--rust); text-transform: uppercase; margin-bottom: 18px; }
+.sk-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+.sk {
+  padding: 8px 16px; border: 1px solid var(--line); border-radius: 4px;
+  font-size: .8rem; color: var(--warm); transition: all .2s; background: var(--white);
 }
-.sk-cat:hover{border-color:rgba(129,140,248,.3)}
-.sk-h{font-size:.68rem;letter-spacing:.2em;color:var(--in);text-transform:uppercase;margin-bottom:18px}
-.sk-tags{display:flex;flex-wrap:wrap;gap:8px}
-.st{
-  padding:6px 14px;background:rgba(255,255,255,.03);
-  border:1px solid var(--bd);border-radius:8px;
-  font-size:.78rem;color:var(--mu);
-  transition:all .2s;
-}
-.st:hover{
-  background:rgba(129,140,248,.1);
-  border-color:rgba(129,140,248,.3);
-  color:var(--in);transform:scale(1.06);
-}
+.sk:hover { border-color: var(--rust); color: var(--rust); transform: translateY(-2px); background: var(--bg); }
 
 /* ── EDUCATION ── */
-.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.edu{
-  border:1px solid var(--bd);border-radius:18px;padding:38px;
-  background:var(--bg2);transition:all .3s;
+#education {
+  padding: 120px 64px;
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr 2fr; gap: 80px;
 }
-.edu:hover{border-color:rgba(34,211,238,.3);box-shadow:0 0 40px rgba(34,211,238,.04)}
-.edu-sch{font-size:1.05rem;font-weight:800;color:var(--wh);margin-bottom:8px}
-.edu-deg{font-size:.88rem;color:var(--cy);margin-bottom:6px;font-weight:600}
-.edu-yr{font-size:.76rem;color:var(--mu);margin-bottom:16px}
-.edu-aw{font-size:.82rem;color:var(--mu);line-height:1.85}
+.ed-label { font-size: .68rem; letter-spacing: .2em; color: var(--rust); text-transform: uppercase; padding-top: 4px; }
+.ed-cards { display: flex; flex-direction: column; gap: 32px; }
+.ec {
+  padding: 36px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--white); transition: all .3s;
+}
+.ec:hover { border-color: var(--rust); transform: translateX(6px); }
+.ec-school { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+.ec-deg { font-size: .88rem; color: var(--rust); margin-bottom: 4px; font-weight: 500; }
+.ec-yr { font-size: .76rem; color: var(--warm); margin-bottom: 16px; }
+.ec-awards { font-size: .82rem; color: var(--warm); line-height: 1.8; }
 
 /* ── CONTACT ── */
-#contact{text-align:center}
-.ct-sub{font-size:.95rem;color:var(--mu);line-height:1.7;margin-bottom:28px}
-.ct-email{
-  font-size:clamp(1.3rem,2.8vw,2.3rem);font-weight:800;
-  color:var(--wh);text-decoration:none;display:inline-block;
-  margin-bottom:36px;letter-spacing:-.02em;position:relative;
+#contact {
+  padding: 120px 64px;
+  border-top: 1px solid var(--line);
+  background: var(--ink); color: var(--bg);
 }
-.ct-email::after{
-  content:'';position:absolute;bottom:-4px;left:0;
-  width:0;height:2px;background:var(--in);
-  transition:width .4s cubic-bezier(.16,1,.3,1);
+.ct-eyebrow { font-size: .68rem; letter-spacing: .2em; color: var(--rust); text-transform: uppercase; margin-bottom: 20px; }
+.ct-title {
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  font-weight: 900; letter-spacing: -.04em; line-height: 1.05;
+  margin-bottom: 48px; max-width: 700px;
 }
-.ct-email:hover::after{width:100%}
-.ct-extras{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.ct-tag{
-  padding:10px 26px;border:1px solid var(--bd);
-  border-radius:100px;font-size:.8rem;color:var(--mu);
+.ct-title em {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; color: var(--rust);
 }
+.ct-row { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+.ct-email {
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-weight: 600; color: var(--bg);
+  text-decoration: none; letter-spacing: -.01em;
+  position: relative;
+}
+.ct-email::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--rust);
+  transition: width .4s cubic-bezier(.16,1,.3,1);
+}
+.ct-email:hover::after { width: 100%; }
+.ct-divider { width: 1px; height: 28px; background: rgba(246,241,233,.2); }
+.ct-phone { font-size: .88rem; color: rgba(246,241,233,.45); }
 
 /* ── FOOTER ── */
-footer{
-  padding:40px 60px;border-top:1px solid var(--bd);
-  display:flex;justify-content:space-between;align-items:center;
+footer {
+  padding: 32px 64px; background: var(--ink);
+  border-top: 1px solid rgba(246,241,233,.08);
+  display: flex; justify-content: space-between; align-items: center;
 }
-#ft-name{
-  font-size:.88rem;color:var(--mu);transition:color .2s;
-}
-#ft-name:hover{color:var(--in)}
-#ft-hint{
-  font-size:.72rem;color:rgba(129,140,248,.2);
-  transition:opacity 1s;
-}
-#ft-hint:hover{color:rgba(129,140,248,.5)}
+#ft-name { font-size: .8rem; color: rgba(246,241,233,.3); transition: color .2s; }
+#ft-name:hover { color: var(--rust); }
+#ft-hint { font-size: .7rem; color: rgba(246,241,233,.1); transition: opacity 1s; }
+#ft-hint:hover { color: rgba(246,241,233,.3); }
 
 /* ── EASTER EGG ── */
-#egg{
-  display:none;position:fixed;inset:0;z-index:9000;
-  background:rgba(7,7,15,.88);backdrop-filter:blur(16px);
-  align-items:center;justify-content:center;
+#egg {
+  display: none; position: fixed; inset: 0; z-index: 8000;
+  background: rgba(28,23,20,.92); backdrop-filter: blur(20px);
+  align-items: center; justify-content: center;
 }
-#egg.show{display:flex}
-.egg-box{
-  background:var(--bg2);
-  border:1px solid rgba(129,140,248,.4);
-  border-radius:28px;padding:64px 72px;
-  text-align:center;max-width:460px;
-  box-shadow:0 0 100px rgba(129,140,248,.18),0 40px 80px rgba(0,0,0,.6);
-  animation:pop .45s cubic-bezier(.34,1.56,.64,1);
+#egg.show { display: flex; }
+.egg-box {
+  background: var(--white); border-radius: 20px;
+  padding: 64px 72px; text-align: center; max-width: 460px;
+  box-shadow: 0 48px 96px rgba(0,0,0,.5);
+  animation: pop .4s cubic-bezier(.34,1.56,.64,1);
 }
-@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-.egg-em{font-size:3.2rem;margin-bottom:20px;display:block}
-.egg-t{font-size:1.3rem;font-weight:900;color:var(--wh);margin-bottom:14px}
-.egg-b{font-size:.88rem;color:var(--mu);line-height:1.9}
-.egg-btn{
-  margin-top:32px;padding:11px 32px;
-  background:var(--in);color:#fff;border:none;
-  border-radius:10px;font-size:.85rem;font-weight:700;
-  transition:background .2s;
+@keyframes pop { from{transform:scale(.75);opacity:0} to{transform:scale(1);opacity:1} }
+.egg-icon { font-size: 2.8rem; margin-bottom: 20px; display: block; }
+.egg-t { font-size: 1.2rem; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+.egg-b { font-size: .88rem; color: var(--warm); line-height: 1.85; }
+.egg-close {
+  margin-top: 28px; padding: 11px 32px;
+  background: var(--rust); color: var(--white);
+  border: none; border-radius: 8px;
+  font-size: .85rem; font-weight: 600; transition: opacity .2s;
 }
-.egg-btn:hover{background:#6366f1}
+.egg-close:hover { opacity: .85; }
 
-/* ── APPEAR ── */
-.ap{
-  opacity:0;transform:translateY(28px);
-  transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
 }
-.ap.in{opacity:1;transform:none}
+.reveal.in { opacity: 1; transform: none; }
 
 /* ── RESPONSIVE ── */
-@media(max-width:820px){
-  nav{padding:16px 24px}
-  .n-links{display:none}
-  .h-inner,.con{padding:0 24px}
-  .h-name{font-size:clamp(3.5rem,15vw,6rem)}
-  .m-row{grid-template-columns:repeat(2,1fr)}
-  .m-item{padding:36px 20px;border-bottom:1px solid var(--bd)}
-  .m-row .m-item:nth-child(2n){border-right:none}
-  .exp{padding:28px}
-  .c-top{flex-direction:column;gap:12px}
-  .wp{grid-template-columns:1fr;gap:40px}
-  .wp-div{display:none}
-  .sk-grid,.edu-grid{grid-template-columns:1fr}
-  footer{flex-direction:column;gap:12px;text-align:center}
-  .sc-hint{left:24px}
+@media (max-width: 860px) {
+  nav { padding: 18px 24px; }
+  .n-links { display: none; }
+  #hero, .jn-head, #journey, #skills, #education, #contact, footer { padding-left: 24px; padding-right: 24px; }
+  #manifesto, #numbers, #world, .sk-intro, .sk-groups { grid-template-columns: 1fr; padding-left: 24px; padding-right: 24px; }
+  #numbers { gap: 0; }
+  .nb { padding: 40px 24px; }
+  .chapter { grid-template-columns: 60px 1fr; gap: 0 24px; padding: 40px 0; }
+  .ch-num { font-size: 3rem; }
+  .sc-hint { display: none; }
+  #contact { padding: 80px 24px; }
+  footer { padding: 28px 24px; }
 }
 </style>
 </head>
 <body>
 
+<!-- Cursor trail dots injected by JS -->
 <div id="cur"></div>
-<div id="cur-r"></div>
 
-<!-- EASTER EGG -->
+<!-- Easter Egg -->
 <div id="egg">
   <div class="egg-box">
-    <span class="egg-em">🎯</span>
-    <div class="egg-t">你发现了彩蛋！</div>
+    <span class="egg-icon">🎯</span>
+    <div class="egg-t">你发现彩蛋了</div>
     <div class="egg-b">
-      好产品里藏着细节，好奇心是最好的产品直觉。<br><br>
-      我相信真正好用的产品，应该让人不由自主地想探索它——<br>
-      就像你刚才做的这样。<br><br>
-      <span style="color:var(--in);font-weight:600">欢迎联系我，一起做让用户惊喜的产品 :)</span>
+      好的产品里，总藏着一些只有认真看的人才能发现的细节。<br><br>
+      如果你看到这里，说明你和我一样——<br>
+      <strong style="color:var(--ink)">对细节有执念。</strong><br><br>
+      欢迎联系我，一起做有灵魂的产品 :)
     </div>
-    <button class="egg-btn" onclick="closeEgg()">关闭</button>
+    <button class="egg-close" onclick="closeEgg()">收下这份缘分</button>
   </div>
 </div>
 
 <!-- NAV -->
-<nav>
-  <div class="n-logo">翟浥婷 · YZ</div>
+<nav id="nav">
+  <a class="n-logo" href="#">翟浥婷 · YZ</a>
   <ul class="n-links">
-    <li><a href="#experience">经历</a></li>
+    <li><a href="#journey">经历</a></li>
     <li><a href="#skills">能力</a></li>
     <li><a href="#education">教育</a></li>
     <li><a href="#contact">联系</a></li>
@@ -449,251 +443,284 @@ footer{
 
 <!-- HERO -->
 <section id="hero">
-  <div id="hglow"></div>
-  <div class="h-inner">
-    <div class="badge"><span class="bdot"></span>积极求职中 · Open to Work</div>
-    <div class="h-name">翟浥婷</div>
-    <div class="h-name-en">YITING&nbsp;&nbsp;ZHAI</div>
-    <p class="h-sub">驱动<span id="tw"></span>的产品经理</p>
-    <p class="h-sub2">三年以上国际化增长实战经验 &nbsp;·&nbsp; 上海交通大学硕士</p>
-    <div class="chips">
-      <span class="chip" style="animation-delay:.1s">国际化用户增长</span>
-      <span class="chip" style="animation-delay:.22s">跨境电商</span>
-      <span class="chip" style="animation-delay:.34s">用户策略</span>
-      <span class="chip" style="animation-delay:.46s">数据驱动</span>
-      <span class="chip" style="animation-delay:.58s">补贴效率优化</span>
-      <span class="chip" style="animation-delay:.7s">SQL · A/B 测试</span>
+  <div class="hero-quote-mark">"</div>
+  <div class="hero-inner">
+    <div class="hero-quote">
+      用户沉默了<br>
+      <em>30 天。</em><br>
+      数据告诉我原因，<br>我让他们回来了。
     </div>
-    <div class="ctas">
-      <a href="#contact" class="btn-p">联系我</a>
-      <a href="#experience" class="btn-s">查看经历 →</a>
+    <div class="hero-foot">
+      <div class="hero-id">
+        <div class="hero-name">翟浥婷</div>
+        <div class="hero-en">Yiting Zhai — Growth PM</div>
+      </div>
+      <div class="hero-tags">
+        <span class="h-tag" style="animation-delay:.2s">国际化用户增长</span>
+        <span class="h-tag" style="animation-delay:.35s">跨境电商</span>
+        <span class="h-tag" style="animation-delay:.5s">产品增长策略</span>
+      </div>
     </div>
   </div>
-  <div class="sc-hint"><div class="sc-line"></div>SCROLL</div>
+  <div class="sc-hint">Scroll</div>
 </section>
 
-<!-- METRICS -->
-<div id="metrics">
-  <div class="m-row">
-    <div class="m-item ap">
-      <span class="m-num" id="m1">0<span class="ac">万</span></span>
-      <div class="m-label">京东跨境 Q1 GMV<br>月均约 263.8 万元</div>
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="mf-label reveal">关于我</div>
+  <p class="mf-body reveal" style="transition-delay:.1s">
+    我从<strong>生物信息学</strong>转型做产品，带着一个信念：
+    复杂系统里总有规律可寻——无论是基因序列还是用户行为。
+    <br><br>
+    过去三年，我在<strong>美团、Keeta（沙特）、京东</strong>三家公司，
+    用数据找到增长的支点，用产品设计让更多用户留下来、回来、爱上一件事。
+    <br><br>
+    增长不是砸钱，是<strong>理解用户为什么离开、然后让他们不再想走。</strong>
+  </p>
+</section>
+
+<!-- NUMBERS -->
+<div id="numbers">
+  <div class="nb reveal">
+    <span class="nb-num" id="n1">0<span class="hi">万</span></span>
+    <div class="nb-context">2026 Q1 跨境 GMV<br>月均约 263.8 万元</div>
+    <span class="nb-source">京东全球售 · 2026</span>
+  </div>
+  <div class="nb reveal" style="transition-delay:.1s">
+    <span class="nb-num"><span class="hi">50</span><span class="sage">%</span></span>
+    <div class="nb-context">次 7 日复购率<br>新城冷启动首月达成</div>
+    <span class="nb-source">Keeta 沙特 · 2025</span>
+  </div>
+  <div class="nb reveal" style="transition-delay:.2s">
+    <span class="nb-num" id="n3"><span class="sage">+</span>0<span class="hi">pp</span></span>
+    <div class="nb-context">新房东动销率周日均提升<br>最终达到 69.13%</div>
+    <span class="nb-source">美团 · 2023</span>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="jn-head">
+    <div class="ch-label">Work Experience</div>
+    <div class="jn-title reveal">走过的三段路</div>
+  </div>
+
+  <!-- 京东 -->
+  <div class="chapter reveal">
+    <div class="ch-num">03</div>
+    <div class="ch-body">
+      <div class="ch-meta">
+        <div>
+          <div class="ch-company">京东</div>
+          <div class="ch-role">跨境电商产品经理</div>
+        </div>
+        <div class="ch-period">2025 — 至今</div>
+      </div>
+      <div class="ch-headline">
+        帮香港用户找到<span class="accent">回家的路</span>
+      </div>
+      <div class="ch-desc">
+        香港和海外用户有真实的购物需求，却因为流程复杂、集运混乱，把钱留给了第三方。
+        我的工作，是在对的时机、对的场景，让用户看见更好的选择——并设计完整的售后体验，
+        让这份信任得以延续。
+      </div>
+      <div class="ch-stats">
+        <div class="stat">Q1 GMV <b>791.4 万元</b></div>
+        <div class="stat">带动订单 <b>5,991 单</b></div>
+        <div class="stat">月均新增 <b>3,900 用户</b></div>
+        <div class="stat">自助售后率预期 <b>40%</b></div>
+      </div>
     </div>
-    <div class="m-item ap" style="transition-delay:.08s">
-      <span class="m-num"><span class="cy">10</span><span class="cy">万+</span></span>
-      <div class="m-label">Keeta 沙特<br>DAU 峰值</div>
+  </div>
+
+  <!-- Keeta -->
+  <div class="chapter reveal">
+    <div class="ch-num">02</div>
+    <div class="ch-body">
+      <div class="ch-meta">
+        <div>
+          <div class="ch-company">Keeta · 美团海外</div>
+          <div class="ch-role">海外用户增长</div>
+        </div>
+        <div class="ch-period">2024 — 2025</div>
+      </div>
+      <div class="ch-headline">
+        在吉达，<span class="accent">点亮冷启动的第一个月</span>
+      </div>
+      <div class="ch-desc">
+        一座没人知道 Keeta 是谁的城市，一支刚组建的团队，
+        还有零复购的新用户。我主导了从下载到复购的全链路策略，
+        用分层激励和精准召回，让第一个月的数字超出所有预期。
+        同时管理中台召回运营，每周唤醒十万到三十万曾经沉默的用户。
+      </div>
+      <div class="ch-stats">
+        <div class="stat">首月市场份额 <b>18.4%</b></div>
+        <div class="stat">DAU <b>10 万+</b></div>
+        <div class="stat">次 7 日复购 <b>50%</b></div>
+        <div class="stat">周召回 <b>10–30 万</b>用户</div>
+        <div class="stat">次周留存 <b>42.6%</b></div>
+      </div>
     </div>
-    <div class="m-item ap" style="transition-delay:.16s">
-      <span class="m-num" id="m3">0<span class="ac">%</span></span>
-      <div class="m-label">次 7 日复购率<br>新城冷启动首月</div>
+  </div>
+
+  <!-- 美团 -->
+  <div class="chapter reveal">
+    <div class="ch-num">01</div>
+    <div class="ch-body">
+      <div class="ch-meta">
+        <div>
+          <div class="ch-company">美团</div>
+          <div class="ch-role">商家 / 工具产品经理</div>
+        </div>
+        <div class="ch-period">2022 — 2024</div>
+      </div>
+      <div class="ch-headline">
+        让数据<span class="accent">替 BD 说那句该说的话</span>
+      </div>
+      <div class="ch-desc">
+        新房东入驻后，常常不知道下一步做什么。BD 无法一对一辅导每个人，
+        但产品可以。我分析了动销关键行为，设计了一套任务激励体系，
+        让系统在对的时机给出对的引导——让数据成为每个新房东的私人顾问。
+        同时负责 13 条业务线的供给系统，期间从 L5 晋升至 L7。
+      </div>
+      <div class="ch-stats">
+        <div class="stat">晋升 <b>L5 → L7</b></div>
+        <div class="stat">动销率周日均 <b>+5.93pp</b></div>
+        <div class="stat">系统日活 <b>200+</b></div>
+        <div class="stat">覆盖业务线 <b>13 条</b></div>
+      </div>
     </div>
-    <div class="m-item ap" style="transition-delay:.24s">
-      <span class="m-num" id="m4"><span class="cy">+</span>0<span class="ac">pp</span></span>
-      <div class="m-label">美团新房东动销率<br>周日均提升幅度</div>
+  </div>
+</section>
+
+<!-- WORLD -->
+<div id="world">
+  <div class="w-left reveal">
+    <div class="w-title">三座城市，<br>一个方向</div>
+    <div class="w-sub">国际化不是简单的本地化，<br>而是找到不同文化中用户的共通语言。</div>
+    <div class="w-cities">
+      <div class="city">
+        <div class="city-dot"></div>
+        <div class="city-info">
+          <div class="city-name">中国上海</div>
+          <div class="city-co">美团 · 商家工具 PM</div>
+        </div>
+      </div>
+      <div class="city">
+        <div class="city-dot sage"></div>
+        <div class="city-info">
+          <div class="city-name">沙特 Jeddah</div>
+          <div class="city-co">Keeta · 海外用户增长</div>
+        </div>
+      </div>
+      <div class="city">
+        <div class="city-dot"></div>
+        <div class="city-info">
+          <div class="city-name">香港 & 海外市场</div>
+          <div class="city-co">京东 · 跨境电商 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="w-right reveal" style="transition-delay:.15s">
+    <div class="w-langs">
+      <div class="lang-item">
+        <div class="lang-label"><span>中文</span><span>母语</span></div>
+        <div class="lang-bar"><div class="lang-fill r" data-w="100"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-label"><span>English</span><span>专业工作语言 · 双语沟通</span></div>
+        <div class="lang-bar"><div class="lang-fill s" data-w="85"></div></div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="con">
-    <div class="s-tag">Work Experience</div>
-    <div class="s-h">工作经历</div>
-
-    <div class="exp ap">
-      <div class="c-top">
-        <div>
-          <div class="co">京东</div>
-          <div class="role">跨境电商产品经理</div>
-        </div>
-        <div class="period">2025.08 — 至今</div>
-      </div>
-      <div class="kpis">
-        <div class="kpi">Q1 GMV <b>791.4 万元</b></div>
-        <div class="kpi">带动订单 <b>5,991 单</b></div>
-        <div class="kpi">月均新增用户 <b>3,900</b></div>
-        <div class="kpi">售后自助化率预期 <b>40%</b></div>
-      </div>
-      <ul class="bul">
-        <li>野集运识别与官方直邮转化：基于海外 IP 与集运地址关键词识别疑似野集运订单，在结算页引导切换官方直邮服务，以"改址且当日使用境外地址完成下单"为归因口径，2026 Q1 累计带动 GMV 791.4 万元</li>
-        <li>香港线下地推裂变工具：设计二维码/链接分享裂变增长工具，支持新老用户识别、邀请关系绑定与转化统计，推动地推拉新从一次性活动升级为可量化增长闭环，2026 年上线后月均带动新增用户约 3,900</li>
-        <li>跨境售后与逆向履约建设：设计退货、换货及上门取件等自助售后能力，预计上线后售后自助化率提升至约 40%，降低客服压力并提升跨境购物服务信任</li>
-      </ul>
-    </div>
-
-    <div class="exp ap" style="transition-delay:.1s">
-      <div class="c-top">
-        <div>
-          <div class="co">Keeta · 美团海外</div>
-          <div class="role">海外用户增长</div>
-        </div>
-        <div class="period">2024.12 — 2025.06</div>
-      </div>
-      <div class="kpis">
-        <div class="kpi">首月市场份额 <b>18.4%</b></div>
-        <div class="kpi">DAU <b>10 万+</b></div>
-        <div class="kpi">首月订单 <b>3.6 万+</b></div>
-        <div class="kpi">次 7 日复购率 <b>50%</b></div>
-        <div class="kpi">周召回下单用户 <b>10–30 万</b></div>
-      </div>
-      <ul class="bul">
-        <li>沙特 Jeddah 新城冷启动：主导用户侧增长策略，围绕下载→首单→复购全生命周期设计首单激励、用户分层激活及重点人群召回，上线首月实现 18.4% 市场份额、10 万+ DAU、次 7 日复购率 50%</li>
-        <li>沉默 / 流失用户召回：基于生命周期、用户价值与价格敏感度构建分层召回策略，通过 push、站内资源及差异化优惠券组合提升转化，周均带动召回下单 10–30 万，次周留存率 42.6%</li>
-      </ul>
-    </div>
-
-    <div class="exp ap" style="transition-delay:.2s">
-      <div class="c-top">
-        <div>
-          <div class="co">美团</div>
-          <div class="role">商家 / 工具产品经理</div>
-        </div>
-        <div class="period">2022.07 — 2024.12</div>
-      </div>
-      <div class="kpis">
-        <div class="kpi">晋升路径 <b>L5 → L7</b></div>
-        <div class="kpi">动销率提升 <b>+5.93pp</b></div>
-        <div class="kpi">系统日活 <b>200+</b></div>
-        <div class="kpi">覆盖业务线 <b>13 条</b></div>
-      </div>
-      <ul class="bul">
-        <li>新房东任务体系：基于房源质量与动销转化相关性分析筛选关键行为，设计"报名→完成→领奖励"任务状态流转，并搭建奖励配置、达标要求、人群圈选等后台能力，上线后新房东动销率周日均提升 5.93pp 至 69.13%</li>
-        <li>供给中心与胶囊选品系统：负责 13 条业务线供给数据接入与治理，建设规则选品、算法选品、新客选品等功能模块，支持多团队供给策略配置与执行，系统日活达 200+</li>
-      </ul>
-    </div>
-
-    <!-- WORLD PANEL -->
-    <div class="wp ap" style="transition-delay:.3s">
-      <div>
-        <div class="wp-h">工作足迹</div>
-        <div class="locs">
-          <div class="loc">
-            <div class="ldot"></div>
-            <div>
-              <div class="l-city">中国上海</div>
-              <div class="l-co">美团 · 商家工具 PM</div>
-            </div>
-          </div>
-          <div class="loc">
-            <div class="ldot c"></div>
-            <div>
-              <div class="l-city">沙特阿拉伯 Jeddah</div>
-              <div class="l-co">Keeta · 海外用户增长</div>
-            </div>
-          </div>
-          <div class="loc">
-            <div class="ldot"></div>
-            <div>
-              <div class="l-city">香港 & 海外市场</div>
-              <div class="l-co">京东 · 跨境电商 PM</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="wp-div"></div>
-      <div>
-        <div class="wp-h">语言能力</div>
-        <div class="lbars">
-          <div>
-            <div class="lb-top"><span>中文</span><span>母语</span></div>
-            <div class="lb-track"><div class="lb-fill lbi" data-w="100"></div></div>
-          </div>
-          <div>
-            <div class="lb-top"><span>English</span><span>专业工作语言</span></div>
-            <div class="lb-track"><div class="lb-fill lbc" data-w="85"></div></div>
-          </div>
-        </div>
-      </div>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sk-intro">
+    <div class="sk-title reveal">我<br>擅长<br>什么</div>
+    <div class="sk-note reveal" style="transition-delay:.1s">
+      增长需要三种能力同时在线：<br>
+      看清用户在哪里（数据）、理解他们为什么不动（洞察）、
+      设计让他们动起来的机制（产品）。
     </div>
   </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" style="padding-top:0">
-  <div class="con">
-    <div class="s-tag">Core Competencies</div>
-    <div class="s-h">核心能力</div>
-    <div class="sk-grid">
-      <div class="sk-cat ap">
-        <div class="sk-h">增长策略</div>
-        <div class="sk-tags">
-          <span class="st">用户分层</span>
-          <span class="st">冷启动</span>
-          <span class="st">召回策略</span>
-          <span class="st">生命周期运营</span>
-          <span class="st">补贴效率</span>
-          <span class="st">归因分析</span>
-          <span class="st">裂变增长</span>
-        </div>
+  <div class="sk-groups">
+    <div class="sg reveal">
+      <div class="sg-name">增长策略</div>
+      <div class="sk-cloud">
+        <span class="sk">冷启动</span>
+        <span class="sk">用户分层</span>
+        <span class="sk">召回策略</span>
+        <span class="sk">生命周期运营</span>
+        <span class="sk">补贴效率</span>
+        <span class="sk">归因分析</span>
+        <span class="sk">裂变增长</span>
       </div>
-      <div class="sk-cat ap" style="transition-delay:.1s">
-        <div class="sk-h">数据分析</div>
-        <div class="sk-tags">
-          <span class="st">SQL</span>
-          <span class="st">A/B 测试</span>
-          <span class="st">漏斗分析</span>
-          <span class="st">数据驱动决策</span>
-          <span class="st">AI 辅助分析</span>
-          <span class="st">复盘与归因</span>
-        </div>
+    </div>
+    <div class="sg reveal" style="transition-delay:.1s">
+      <div class="sg-name">数据分析</div>
+      <div class="sk-cloud">
+        <span class="sk">SQL</span>
+        <span class="sk">A/B 测试</span>
+        <span class="sk">漏斗分析</span>
+        <span class="sk">AI 辅助分析</span>
+        <span class="sk">数据驱动决策</span>
+        <span class="sk">复盘与归因</span>
       </div>
-      <div class="sk-cat ap" style="transition-delay:.2s">
-        <div class="sk-h">产品能力</div>
-        <div class="sk-tags">
-          <span class="st">需求分析</span>
-          <span class="st">产品设计</span>
-          <span class="st">跨境电商链路</span>
-          <span class="st">后台系统建设</span>
-          <span class="st">Figma</span>
-          <span class="st">国际化业务</span>
-        </div>
+    </div>
+    <div class="sg reveal" style="transition-delay:.2s">
+      <div class="sg-name">产品能力</div>
+      <div class="sk-cloud">
+        <span class="sk">需求分析</span>
+        <span class="sk">产品设计</span>
+        <span class="sk">跨境电商链路</span>
+        <span class="sk">后台系统建设</span>
+        <span class="sk">Figma</span>
+        <span class="sk">国际化业务</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- EDUCATION -->
-<section id="education" style="padding-top:0">
-  <div class="con">
-    <div class="s-tag">Education</div>
-    <div class="s-h">教育背景</div>
-    <div class="edu-grid">
-      <div class="edu ap">
-        <div class="edu-sch">上海交通大学</div>
-        <div class="edu-deg">生物信息学 · 理学硕士</div>
-        <div class="edu-yr">2019.09 — 2022.06 · 生命科学与技术学院</div>
-        <div class="edu-aw">
-          🏆 研究生一等学业奖学金<br>
-          📄 第一作者论文《Frontiers in Microbiology》IF: 6.064<br>
-          🌍 2020 SJTU-KIT 中德国际暑校
-        </div>
+<section id="education">
+  <div class="ed-label reveal">Education</div>
+  <div class="ed-cards">
+    <div class="ec reveal">
+      <div class="ec-school">上海交通大学</div>
+      <div class="ec-deg">生物信息学 · 理学硕士</div>
+      <div class="ec-yr">2019 — 2022 · 生命科学与技术学院</div>
+      <div class="ec-awards">
+        🏆 研究生一等学业奖学金<br>
+        📄 第一作者发表《Frontiers in Microbiology》IF 6.064<br>
+        🌍 2020 SJTU-KIT 中德国际暑校
       </div>
-      <div class="edu ap" style="transition-delay:.1s">
-        <div class="edu-sch">上海交通大学</div>
-        <div class="edu-deg">医学检验技术 · 理学学士</div>
-        <div class="edu-yr">2015.09 — 2019.06 · 医学院</div>
-        <div class="edu-aw">
-          🎓 2019 年度上海市优秀毕业生（Top 5%）<br>
-          🏅 上海交通大学 C 类奖学金（TOP 30%）<br>
-          🌍 2018 北京大学-香港大学暑校
-        </div>
+    </div>
+    <div class="ec reveal" style="transition-delay:.1s">
+      <div class="ec-school">上海交通大学</div>
+      <div class="ec-deg">医学检验技术 · 理学学士</div>
+      <div class="ec-yr">2015 — 2019 · 医学院</div>
+      <div class="ec-awards">
+        🎓 2019 年度上海市优秀毕业生（Top 5%）<br>
+        🏅 上海交通大学 C 类奖学金（TOP 30%）<br>
+        🌍 2018 北京大学-香港大学暑校
       </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" style="padding-top:0">
-  <div class="con">
-    <div class="s-tag">Let's Talk</div>
-    <div class="s-h">联系我</div>
-    <p class="ct-sub">
-      目前开放机会，专注<strong style="color:var(--tx)">国际化用户增长、跨境电商、产品增长</strong>方向<br>欢迎随时联系交流 :)
-    </p>
+<section id="contact">
+  <div class="ct-eyebrow">Let's Talk</div>
+  <div class="ct-title reveal">
+    下一段增长故事，<br>让我们<em>一起写</em>。
+  </div>
+  <div class="ct-row">
     <a class="ct-email" href="mailto:zhaiyitingting@126.com">zhaiyitingting@126.com</a>
-    <div class="ct-extras">
-      <div class="ct-tag">📱 +86 177-2113-9712</div>
-    </div>
+    <div class="ct-divider"></div>
+    <div class="ct-phone">+86 177-2113-9712</div>
   </div>
 </section>
 
@@ -704,59 +731,50 @@ footer{
 </footer>
 
 <script>
-// ── CURSOR ──
-const cur = document.getElementById('cur');
-const curR = document.getElementById('cur-r');
-let mx=0,my=0,rx=0,ry=0;
+// ── CURSOR + TRAIL ──
+const curDot = document.getElementById('cur');
+curDot.style.cssText = 'position:fixed;width:8px;height:8px;border-radius:50%;background:#C04E28;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);mix-blend-mode:multiply;';
 
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cur.style.left = mx+'px'; cur.style.top = my+'px';
+const TRAIL = 7;
+const pts = Array.from({length:TRAIL}, ()=>({x:0,y:0}));
+const tdots = pts.map((_,i)=>{
+  const d = document.createElement('div');
+  const s = Math.max(2, 6-i);
+  d.style.cssText = `position:fixed;width:${s}px;height:${s}px;border-radius:50%;background:#C04E28;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);opacity:${(1-i/TRAIL)*.55};mix-blend-mode:multiply;`;
+  document.body.appendChild(d);
+  return d;
 });
 
+let mx=0, my=0;
+document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; curDot.style.left=mx+'px'; curDot.style.top=my+'px'; });
+
 (function tick(){
-  rx += (mx-rx)*.1; ry += (my-ry)*.1;
-  curR.style.left = rx+'px'; curR.style.top = ry+'px';
+  pts[0].x += (mx-pts[0].x)*.32;
+  pts[0].y += (my-pts[0].y)*.32;
+  for(let i=1;i<TRAIL;i++){
+    pts[i].x += (pts[i-1].x - pts[i].x)*.32;
+    pts[i].y += (pts[i-1].y - pts[i].y)*.32;
+  }
+  tdots.forEach((d,i)=>{ d.style.left=pts[i].x+'px'; d.style.top=pts[i].y+'px'; });
   requestAnimationFrame(tick);
 })();
 
-document.querySelectorAll('a,button,.exp,.st,.loc,.m-item').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-big'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-big'));
+// cursor hover scale
+document.querySelectorAll('a,button,.chapter,.sk,.city,.nb,.ec').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ curDot.style.width='18px'; curDot.style.height='18px'; curDot.style.opacity='.4'; });
+  el.addEventListener('mouseleave',()=>{ curDot.style.width='8px'; curDot.style.height='8px'; curDot.style.opacity='1'; });
 });
 
-// ── HERO GLOW ──
-const hglow = document.getElementById('hglow');
-document.getElementById('hero').addEventListener('mousemove', e=>{
-  hglow.style.left = e.clientX+'px';
-  hglow.style.top  = e.clientY+'px';
-});
-
-// ── TYPEWRITER ──
-const words = ['国际化增长','跨境电商产品','用户策略','数据驱动增长'];
-let wi=0,ci=0,del=false;
-const twEl = document.getElementById('tw');
-
-function typewrite(){
-  const w = words[wi];
-  if(!del){
-    twEl.textContent = w.slice(0,++ci);
-    if(ci===w.length){ del=true; setTimeout(typewrite,1800); return; }
-    setTimeout(typewrite,95);
-  } else {
-    twEl.textContent = w.slice(0,--ci);
-    if(ci===0){ del=false; wi=(wi+1)%words.length; setTimeout(typewrite,320); return; }
-    setTimeout(typewrite,52);
-  }
-}
-setTimeout(typewrite, 900);
+// ── NAV SCROLL ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{ nav.classList.toggle('scrolled', window.scrollY > 60); });
 
 // ── COUNTER ──
 function countUp(el, target, isFloat, render){
-  const dur=1500, t0=performance.now();
+  const dur=1600, t0=performance.now();
   (function u(now){
-    const p = Math.min((now-t0)/dur,1);
-    const ep = 1-Math.pow(1-p,3);
+    const p=Math.min((now-t0)/dur,1);
+    const ep=1-Math.pow(1-p,3);
     render(ep*target, isFloat);
     if(p<1) requestAnimationFrame(u);
   })(t0);
@@ -767,55 +785,38 @@ const io = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(!e.isIntersecting) return;
     e.target.classList.add('in');
-    // lang bars
-    e.target.querySelectorAll('.lb-fill[data-w]').forEach(lb=>{
+    e.target.querySelectorAll('.lang-fill[data-w]').forEach(lb=>{
       setTimeout(()=>lb.style.width=lb.dataset.w+'%', 500);
     });
     io.unobserve(e.target);
   });
-},{threshold:.15});
+}, {threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-document.querySelectorAll('.ap').forEach(el=>io.observe(el));
-
-// metric counters via separate observer
-const mio = new IntersectionObserver(entries=>{
+// counter observer
+const cio = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(!e.isIntersecting) return;
-    mio.unobserve(e.target);
-    const id = e.target.id;
-    if(id==='m1') countUp(e.target,791.4,true,(v,f)=>{
-      e.target.innerHTML=`<span class="ac">${v.toFixed(1)}</span><span class="ac">万</span>`;
+    cio.unobserve(e.target);
+    if(e.target.id==='n1') countUp(e.target,791.4,true,(v)=>{
+      e.target.innerHTML=`${v.toFixed(1)}<span class="hi">万</span>`;
     });
-    if(id==='m3') countUp(e.target,50,false,(v)=>{
-      e.target.innerHTML=`${Math.floor(v)}<span class="ac">%</span>`;
-    });
-    if(id==='m4') countUp(e.target,5.93,true,(v)=>{
-      e.target.innerHTML=`<span class="cy">+</span>${v.toFixed(2)}<span class="ac">pp</span>`;
+    if(e.target.id==='n3') countUp(e.target,5.93,true,(v)=>{
+      e.target.innerHTML=`<span class="sage">+</span>${v.toFixed(2)}<span class="hi">pp</span>`;
     });
   });
 },{threshold:.3});
-
-['m1','m3','m4'].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el) mio.observe(el);
-});
+['n1','n3'].forEach(id=>{ const el=document.getElementById(id); if(el) cio.observe(el); });
 
 // ── EASTER EGG ──
 document.getElementById('ft-name').addEventListener('click',()=>{
   document.getElementById('egg').classList.add('show');
 });
-function closeEgg(){
-  document.getElementById('egg').classList.remove('show');
-}
+function closeEgg(){ document.getElementById('egg').classList.remove('show'); }
 document.getElementById('egg').addEventListener('click',e=>{
   if(e.target===document.getElementById('egg')) closeEgg();
 });
-
-// hide hint after 6s
-setTimeout(()=>{
-  const h=document.getElementById('ft-hint');
-  if(h) h.style.opacity='0';
-},6000);
+setTimeout(()=>{ const h=document.getElementById('ft-hint'); if(h) h.style.opacity='0'; }, 6000);
 
 // ── SMOOTH SCROLL ──
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
